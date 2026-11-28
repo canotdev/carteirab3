@@ -9,7 +9,7 @@ acompanhar a rentabilidade ao longo do tempo.
 
 ## Status
 
-🚧 Em desenvolvimento — **Fase 1 de 10** (setup do projeto). Veja o [roadmap](#roadmap).
+🚧 Em desenvolvimento — **Fase 2 de 11** (catálogo de ativos). Veja o [roadmap](#roadmap).
 
 ## Stack
 
@@ -81,16 +81,17 @@ temporário criado só para a execução.
 
 ## Roadmap
 
-- [ ] 1. Setup do projeto
-- [ ] 2. Catálogo de ativos
+- [x] 1. Setup do projeto
+- [ ] 2. Catálogo de ativos (ações, FIIs, ETFs e BDRs, sincronizado com a [brapi](https://brapi.dev))
 - [ ] 3. Usuários e autenticação
 - [ ] 4. Favoritos
 - [ ] 5. Carteiras, transações e preço médio
 - [ ] 6. Dados de mercado
 - [ ] 7. Proventos
 - [ ] 8. Rentabilidade e dashboard
-- [ ] 9. Análises com IA
-- [ ] 10. Deploy
+- [ ] 9. Renda fixa (Tesouro Direto, CDB, LCI e LCA)
+- [ ] 10. Análises com IA
+- [ ] 11. Deploy
 
 ## Aviso
 
