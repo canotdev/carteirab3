@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: carteirab3
+          POSTGRES_USER: carteirab3
+          POSTGRES_PASSWORD: carteirab3
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U carteirab3 -d carteirab3"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      POSTGRES_DB: carteirab3
+      POSTGRES_USER: carteirab3
+      POSTGRES_PASSWORD: carteirab3
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - run: ./mvnw -B verify
