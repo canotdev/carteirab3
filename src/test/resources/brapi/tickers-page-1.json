@@ -1,0 +1,59 @@
+{
+  "results": [
+    {
+      "symbol": "BBAS3",
+      "name": "BCO BRASIL S.A.",
+      "longName": "Banco do Brasil S.A.",
+      "assetType": "stock",
+      "subType": "stock",
+      "exchange": "B3",
+      "currency": "BRL",
+      "sector": "Finance",
+      "subsector": "Bancos Diversificados",
+      "isActive": true,
+      "logoUrl": "https://icons.brapi.dev/icons/BBAS3.svg",
+      "quote": {
+        "lastPrice": 16.9,
+        "changePercent": 2.18,
+        "volume": 131283000,
+        "marketCap": 96647995084
+      }
+    },
+    {
+      "symbol": "FNAM11",
+      "name": "FNAM11",
+      "longName": "Fundo de Investimento da Amazonia Cotas",
+      "assetType": "fund",
+      "subType": "etf",
+      "exchange": "B3",
+      "currency": "BRL",
+      "sector": null,
+      "subsector": null,
+      "isActive": true,
+      "logoUrl": "https://icons.brapi.dev/icons/FNAM11.svg",
+      "quote": {
+        "lastPrice": 0.79,
+        "changePercent": 21.54,
+        "volume": 429779000,
+        "marketCap": null
+      }
+    }
+  ],
+  "indexes": [
+    {
+      "symbol": "^BVSP",
+      "name": "IBOVESPA",
+      "exchange": "B3",
+      "assetType": "index"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 2000,
+    "totalItems": 2336,
+    "totalPages": 2,
+    "hasNextPage": true
+  },
+  "requestedAt": "2026-11-29T11:21:52.367Z",
+  "took": 29
+}
