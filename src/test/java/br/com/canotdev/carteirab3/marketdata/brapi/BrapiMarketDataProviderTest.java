@@ -10,6 +10,8 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.method;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
@@ -28,6 +30,9 @@ class BrapiMarketDataProviderTest {
 
     @Value("classpath:brapi/tickers-page-1.json")
     private Resource page1Json;
+
+    @Value("classpath:brapi/tickers-page-2.json")
+    private Resource page2Json;
 
     @Test
     void shouldRequestPageAndMapResponseToRecords() {
@@ -55,5 +60,23 @@ class BrapiMarketDataProviderTest {
         assertThat(etf.sector()).isNull();
 
         assertThat(response.pagination().hasNextPage()).isTrue();
+    }
+
+    @Test
+    void shouldFetchAllPagesUntilThereIsNoNextPage() {
+        server.expect(requestTo("https://brapi.dev/api/v2/tickers?page=1&limit=2000"))
+                .andExpect(method(HttpMethod.GET))
+                .andRespond(withSuccess(page1Json, MediaType.APPLICATION_JSON));
+
+        server.expect(requestTo("https://brapi.dev/api/v2/tickers?page=2&limit=2000"))
+                .andExpect(method(HttpMethod.GET))
+                .andRespond(withSuccess(page2Json, MediaType.APPLICATION_JSON));
+
+        List<BrapiTicker> tickers = provider.fetchAll();
+
+        server.verify();
+        assertThat(tickers).hasSize(3);
+
+        assertThat(tickers).extracting(BrapiTicker::symbol).containsExactly("BBAS3", "FNAM11", "HGLG11");
     }
 }

@@ -1,0 +1,40 @@
+{
+  "results": [
+    {
+      "symbol": "HGLG11",
+      "name": "FII CSHG LOG",
+      "longName": "CSHG Logística Fundo de Investimento Imobiliário",
+      "assetType": "fii",
+      "subType": "fii",
+      "exchange": "B3",
+      "currency": "BRL",
+      "sector": null,
+      "subsector": null,
+      "isActive": true,
+      "logoUrl": "https://icons.brapi.dev/icons/HGLG11.svg",
+      "quote": {
+        "lastPrice": 158.5,
+        "changePercent": 0.42,
+        "volume": 1250000,
+        "marketCap": 5300000000
+      }
+    }
+  ],
+  "indexes": [
+    {
+      "symbol": "^BVSP",
+      "name": "IBOVESPA",
+      "exchange": "B3",
+      "assetType": "index"
+    }
+  ],
+  "pagination": {
+    "page": 2,
+    "limit": 2000,
+    "totalItems": 2336,
+    "totalPages": 2,
+    "hasNextPage": false
+  },
+  "requestedAt": "2026-11-29T11:21:52.367Z",
+  "took": 29
+}
