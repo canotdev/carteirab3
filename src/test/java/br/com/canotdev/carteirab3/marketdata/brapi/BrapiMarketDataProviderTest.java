@@ -8,11 +8,13 @@ import org.springframework.context.annotation.Import;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import org.springframework.test.web.client.ExpectedCount;
 import org.springframework.test.web.client.MockRestServiceServer;
 
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.method;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
@@ -79,4 +81,16 @@ class BrapiMarketDataProviderTest {
 
         assertThat(tickers).extracting(BrapiTicker::symbol).containsExactly("BBAS3", "FNAM11", "HGLG11");
     }
+
+    @Test
+    void shouldStopWhenMaxPagesIsReached() {
+        server.expect(ExpectedCount.times(10), method(HttpMethod.GET))
+                .andRespond(withSuccess(page1Json, MediaType.APPLICATION_JSON));
+
+        assertThatThrownBy(() -> provider.fetchAll())
+                .isInstanceOf(IllegalStateException.class);
+
+        server.verify();
+    }
+
 }
