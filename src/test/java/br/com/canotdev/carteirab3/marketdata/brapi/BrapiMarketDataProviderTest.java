@@ -1,5 +1,8 @@
 package br.com.canotdev.carteirab3.marketdata.brapi;
 
+import br.com.canotdev.carteirab3.asset.AssetType;
+import br.com.canotdev.carteirab3.asset.Market;
+import br.com.canotdev.carteirab3.marketdata.MarketTicker;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -35,6 +38,9 @@ class BrapiMarketDataProviderTest {
 
     @Value("classpath:brapi/tickers-page-2.json")
     private Resource page2Json;
+
+    @Value("classpath:brapi/tickers-mixed-types.json")
+    private Resource mixedTypesJson;
 
     @Test
     void shouldRequestPageAndMapResponseToRecords() {
@@ -91,6 +97,27 @@ class BrapiMarketDataProviderTest {
                 .isInstanceOf(IllegalStateException.class);
 
         server.verify();
+    }
+
+    @Test
+    void shouldConvertTickersAndSkipTypesOutsideCatalog() {
+        server.expect(requestTo("https://brapi.dev/api/v2/tickers?page=1&limit=2000"))
+                .andExpect(method(HttpMethod.GET))
+                .andRespond(withSuccess(mixedTypesJson, MediaType.APPLICATION_JSON));
+
+        List<MarketTicker> tickers = provider.fetchTickers();
+
+        server.verify();
+
+        assertThat(tickers).hasSize(1);
+
+        MarketTicker stock = tickers.get(0);
+        assertThat(stock.ticker()).isEqualTo("BBAS3");
+        assertThat(stock.type()).isEqualTo(AssetType.STOCK);
+        assertThat(stock.market()).isEqualTo(Market.B3);
+        assertThat(stock.sector()).isEqualTo("Finance");
+        assertThat(stock.subsector()).isEqualTo("Bancos Diversificados");
+        assertThat(stock.logoUrl()).isEqualTo("https://icons.brapi.dev/icons/BBAS3.svg");
     }
 
 }

@@ -1,0 +1,61 @@
+{
+  "results": [
+    {
+      "symbol": "BBAS3",
+      "name": "BCO BRASIL S.A.",
+      "longName": "Banco do Brasil S.A.",
+      "assetType": "stock",
+      "subType": "stock",
+      "exchange": "B3",
+      "currency": "BRL",
+      "sector": "Finance",
+      "subsector": "Bancos Diversificados",
+      "isActive": true,
+      "logoUrl": "https://icons.brapi.dev/icons/BBAS3.svg",
+      "quote": {
+        "lastPrice": 16.9,
+        "changePercent": 2.18,
+        "volume": 131283000,
+        "marketCap": 96647995084
+      }
+    },
+    {
+      "symbol": "XFIP11",
+      "name": "FIP FICTICIO",
+      "longName": "Fundo de Investimento em Participacoes Ficticio",
+      "assetType": "fund",
+      "subType": "fip",
+      "exchange": "B3",
+      "currency": "BRL",
+      "sector": null,
+      "subsector": null,
+      "isActive": true,
+      "logoUrl": null,
+      "quote": null
+    },
+    {
+      "symbol": "XNULL3",
+      "name": "ATIVO SEM TIPO",
+      "longName": "Ativo Ficticio Sem Tipo",
+      "assetType": null,
+      "subType": null,
+      "exchange": "B3",
+      "currency": "BRL",
+      "sector": null,
+      "subsector": null,
+      "isActive": true,
+      "logoUrl": null,
+      "quote": null
+    }
+  ],
+  "indexes": [],
+  "pagination": {
+    "page": 1,
+    "limit": 2000,
+    "totalItems": 3,
+    "totalPages": 1,
+    "hasNextPage": false
+  },
+  "requestedAt": "2026-11-29T11:21:52.367Z",
+  "took": 29
+}
